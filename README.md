@@ -1,18 +1,45 @@
 # Security Log Analyzer
-Java program that takes simple, SSV logs and provides tools to analyze
 
-## Run it
-Needs JDK 17+ and Maven  
-Open terminal in folder with pom.xml and sample.log  
-paste code:
+A Java command-line tool for reviewing authentication logs. It reads a JSON file and provides tools to filter the login attempts.
+
+## Getting started
+
+Install JDK 25 and Maven. From the project folder, run the following command in PowerShell to compile the project and analyze the included `log.json` sample.
+
+```powershell
+mvn compile exec:java '-Dexec.mainClass=com.tylercys.Main' '-Dexec.args=log.json'
 ```
-mvn compile
-java -cp target/classes com.tylercys.Main
+
+For a quick test, choose **2** and press Enter at the account prompt. The sample contains 70 login attempts, including 45 failures.
+
+To analyze your own log, pass its file path as the program’s single argument.
+
+## JSON log format
+
+The file must contain a JSON array with one object per login attempt.
+
+```json
+[
+  {
+    "timestamp": "2026-11-10T02:10:00Z",
+    "account": "admin",
+    "source": "192.0.2.50",
+    "result": "FAILURE"
+  }
+]
 ```
-Program reads sample.log, uses a CLI class to present menu of options. User can choose from menu, which prompts further text input. CLI calls LoginAnalyzer.java to get the requested data, prints it to the command line.
 
+| Field | Expected value | Example aliases |
+| --- | --- | --- |
+| `timestamp` | UTC date and time, as shown above | `@timestamp`, `time`, `event_time` |
+| `account` | Account name | `user`, `username`, `accountName` |
+| `source` | Source IP address | `ip`, `src_ip`, `client_ip` |
+| `result` | `SUCCESS` or `FAILURE` | `status`, `outcome`, `auth_result` |
 
+Extra fields are ignored.
 
-## Note
-In early development, future versions will include expanded suite of tools
-Support for JSON files coming as well
+## Repeated-failure checks
+
+Select **5** and enter an account name, or press Enter to check each account. Then enter the minimum number of failures and the time window in minutes.
+
+Use chronologically sorted entries from a single UTC day for this check.

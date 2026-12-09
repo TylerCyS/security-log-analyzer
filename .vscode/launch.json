@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Security Log Analyzer",
+            "request": "launch",
+            "mainClass": "com.tylercys.Main",
+            "cwd": "${workspaceFolder}",
+            "args": ["log.json"]
+        }
+    ]
+}
